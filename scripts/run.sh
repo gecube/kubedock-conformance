@@ -28,7 +28,7 @@ curl -fsSL https://raw.githubusercontent.com/moby/moby/v25.0.0/api/swagger.yaml 
 # kubedock from source at REF
 git clone -q https://github.com/joyrex2001/kubedock "$WORK/kubedock"
 git -C "$WORK/kubedock" checkout -q "$REF"
-(cd "$WORK/kubedock" && go build -o "$WORK/kubedock-bin" .)
+(cd "$WORK/kubedock" && CGO_ENABLED=0 go build -o "$WORK/kubedock-bin" .)  # as kubedock releases are built
 SHA=$(git -C "$WORK/kubedock" rev-parse --short HEAD)
 
 # static inventory
