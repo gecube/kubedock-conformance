@@ -4,7 +4,7 @@ export DOCKER_HOST=$1
 I=alpine:3.22
 docker pull -q $I >/dev/null 2>&1
 cases=(
-"control||id -u; hostname | cut -c1-0; echo ok"
+"control||id -u; echo ok"
 "--privileged|--privileged|grep CapEff /proc/self/status"
 "--cap-add NET_ADMIN|--cap-add NET_ADMIN|grep CapEff /proc/self/status"
 "--cap-drop ALL|--cap-drop ALL|grep CapEff /proc/self/status"
