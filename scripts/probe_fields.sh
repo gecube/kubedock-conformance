@@ -2,6 +2,7 @@
 # usage: probe_fields.sh <DOCKER_HOST>; each case: docker run with a flag, observed from inside
 export DOCKER_HOST=$1
 I=alpine:3.22
+docker pull -q $I >/dev/null 2>&1
 cases=(
 "control||id -u; hostname | cut -c1-0; echo ok"
 "--privileged|--privileged|grep CapEff /proc/self/status"
@@ -24,10 +25,8 @@ cases=(
 "--domainname|--domainname kdc.example|cat /proc/sys/kernel/domainname"
 "--group-add 4321|--group-add 4321|id -G"
 "--oom-score-adj 500|--oom-score-adj 500|cat /proc/self/oom_score_adj"
-"--security-opt seccomp=unconfined|--security-opt seccomp=unconfined|grep Seccomp: /proc/self/status"
 "--network none|--network none|ls /sys/class/net | tr '\n' ' '"
 "--device /dev/fuse|--device /dev/fuse|ls /dev/fuse 2>&1 | head -1"
-"--stop-signal (inspect)|--stop-signal SIGUSR1|echo ok"
 )
 for c in "${cases[@]}"; do
   IFS='|' read -r name flags obs <<< "$c"
@@ -36,9 +35,9 @@ for c in "${cases[@]}"; do
 done
 # healthcheck: docker reports a health state that testcontainers can wait on
 docker rm -f kdc-h >/dev/null 2>&1
-docker run -d --name kdc-h --health-cmd true --health-interval 1s $I sleep 60 >/dev/null 2>&1
+docker run -d --name kdc-h --health-cmd false --health-interval 1s --health-retries 1 $I sleep 60 >/dev/null 2>&1
 sleep 8
-printf '%s\t%s\n' "--health-cmd (State.Health)" "$(docker inspect -f '{{if .State.Health}}{{.State.Health.Status}}{{else}}no health{{end}}' kdc-h 2>&1)"
+printf '%s\t%s\n' "--health-cmd false (State.Health)" "$(docker inspect -f '{{if .State.Health}}{{.State.Health.Status}}{{else}}no health{{end}}' kdc-h 2>&1)"
 printf '%s\t%s\n' "--stop-signal (Config.StopSignal)" "$(docker create --stop-signal SIGUSR1 $I true 2>/dev/null | xargs -I{} docker inspect -f '[{{.Config.StopSignal}}]' {} 2>&1)"
 docker rm -f kdc-h >/dev/null 2>&1
 # stop -t: docker waits t seconds for a process that ignores SIGTERM

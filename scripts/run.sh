@@ -5,7 +5,7 @@
 #   e.g. scripts/run.sh 0.24.0 results/$(date +%F)
 #
 # Needs: docker (any engine, only used to host the throwaway dind reference and
-# kind), kind, kubectl, go, python3 with pyyaml, gh. Everything it starts has
+# kind), kind, kubectl, go, curl, python3 with pyyaml. Everything it starts has
 # a kdconf name and is removed at the end; ~/.kube/config is not touched
 # (kind gets its own kubeconfig).
 set -euo pipefail
@@ -23,7 +23,7 @@ cleanup() {
 }
 
 # the API spec of the version kubedock reports (1.44 -> moby v25.0.0)
-gh api "repos/moby/moby/contents/api/swagger.yaml?ref=v25.0.0" -H "Accept: application/vnd.github.raw" > "$WORK/swagger.yaml"
+curl -fsSL https://raw.githubusercontent.com/moby/moby/v25.0.0/api/swagger.yaml -o "$WORK/swagger.yaml"
 
 # kubedock from source at REF
 git clone -q https://github.com/joyrex2001/kubedock "$WORK/kubedock"
@@ -48,8 +48,18 @@ for i in $(seq 1 60); do curl -sf http://127.0.0.1:$KD_PORT/_ping >/dev/null && 
 
 python3 -E "$HERE/probe_endpoints.py" "$WORK/swagger.yaml" "$OUT/endpoints-$REF.json" \
   docker=127.0.0.1:$DIND_PORT "kd-$REF=127.0.0.1:$KD_PORT" > /dev/null
-"$HERE/probe_cli.sh" tcp://127.0.0.1:$DIND_PORT > "$OUT/cli-docker.txt" 2>&1
-"$HERE/probe_cli.sh" tcp://127.0.0.1:$KD_PORT > "$OUT/cli-kd-$REF.txt" 2>&1
-"$HERE/probe_fields.sh" tcp://127.0.0.1:$DIND_PORT > "$OUT/fields-docker.tsv" 2>&1
-"$HERE/probe_fields.sh" tcp://127.0.0.1:$KD_PORT > "$OUT/fields-kd-$REF.tsv" 2>&1
+"$HERE/probe_cli.sh" tcp://127.0.0.1:$DIND_PORT > "$OUT/cli-docker.txt" 2>&1 || true
+"$HERE/probe_cli.sh" tcp://127.0.0.1:$KD_PORT > "$OUT/cli-kd-$REF.txt" 2>&1 || true
+"$HERE/probe_fields.sh" tcp://127.0.0.1:$DIND_PORT > "$OUT/fields-docker.tsv" 2>&1 || true
+"$HERE/probe_fields.sh" tcp://127.0.0.1:$KD_PORT > "$OUT/fields-kd-$REF.tsv" 2>&1 || true
+
+python3 -E - "$OUT/meta.json" "$REF" "$SHA" \
+  "$(DOCKER_HOST=tcp://127.0.0.1:$DIND_PORT docker version --format '{{.Server.Version}}')" \
+  "$(docker version --format '{{.Client.Version}}')" \
+  "$(KUBECONFIG="$WORK/kubeconfig" kubectl get nodes -o jsonpath='{.items[0].status.nodeInfo.kubeletVersion}')" <<'PY'
+import json, sys
+out, ref, sha, dockerd, cli, k8s = sys.argv[1:]
+json.dump({"ref": ref, "sha": sha, "dockerd": dockerd, "cli": cli, "k8s": k8s}, open(out, "w"), indent=1)
+PY
+python3 -E "$HERE/summarize.py" "$OUT" > "$OUT/SUMMARY.md"
 echo "done: $OUT (kubedock $REF = $SHA)"

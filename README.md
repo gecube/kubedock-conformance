@@ -26,8 +26,16 @@ scripts/run.sh 0.24.0 results/$(date +%F)
 
 Results of the first run, with the findings and a proposal for the right answers, are in `results/2026-12-22/REPORT.md`.
 
+## Nightly
+
+`.github/workflows/nightly.yml` runs every probe each night against the latest kubedock release and against master, on a GitHub ubuntu runner (dockerd for the dind reference, kind for kubedock). It writes `nightly/release/` and `nightly/master/`:
+
+- `SUMMARY.md`: verdicts, statuses, exit codes and normalized messages only;
+- `inventory.md`: the static inventory.
+
+It commits them only when they changed, so the history of `nightly/` is a log of behaviour changes. The raw results are kept as workflow artifacts for 30 days.
+
 ## Next
 
 - Behaviour scenarios for declared features: streams, archive, events, wait, networks, restart and kill, inspect field by field.
 - Client suites (testcontainers-go core, Podman's docker-py compat tests) run against both endpoints, comparing which tests pass.
-- A nightly CI job against the latest release and master, reporting what changed since the previous run. GitHub's ubuntu runners have dockerd and can run kind.

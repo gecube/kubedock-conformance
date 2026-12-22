@@ -1,0 +1,96 @@
+name: nightly
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nightly
+  cancel-in-progress: false
+
+env:
+  KIND_VERSION: v0.33.0
+  KIND_SHA256: aee6151561422756b764a4ae28e7f44cda5af5a9eead3cc9985112b1de8d8e0d
+
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [release, master]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: stable
+          cache: false
+      - name: Tools
+        run: |
+          curl -fsSLo kind https://github.com/kubernetes-sigs/kind/releases/download/$KIND_VERSION/kind-linux-amd64
+          echo "$KIND_SHA256  kind" | sha256sum -c -
+          sudo install -m 0755 kind /usr/local/bin/kind && rm kind
+          python3 -c 'import yaml' 2>/dev/null || sudo apt-get install -y -q python3-yaml
+      - name: Resolve the kubedock ref
+        id: ref
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET: ${{ matrix.target }}
+        run: |
+          if [ "$TARGET" = release ]; then
+            ref=$(gh release view -R joyrex2001/kubedock --json tagName -q .tagName)
+          else
+            ref=master
+          fi
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+      - name: Run the probes
+        env:
+          REF: ${{ steps.ref.outputs.ref }}
+          TARGET: ${{ matrix.target }}
+        run: |
+          scripts/run.sh "$REF" "out/$TARGET"
+          cat "out/$TARGET/SUMMARY.md" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: results-${{ matrix.target }}
+          path: out/${{ matrix.target }}
+          retention-days: 30
+
+  publish:
+    needs: probe
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: out
+      - name: Commit the summaries when behaviour changed
+        run: |
+          for t in release master; do
+            src=out/results-$t
+            [ -f "$src/SUMMARY.md" ] || continue
+            mkdir -p nightly/$t
+            cp "$src/SUMMARY.md" nightly/$t/SUMMARY.md
+            cp "$src"/inventory-*.md nightly/$t/inventory.md
+          done
+          git add nightly
+          if git diff --cached --quiet; then
+            echo "No change in behaviour since the last run." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          { echo '## Changed since the last run'; echo '```diff'; git diff --cached; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "nightly: behaviour changed ($(date -u +%F))"
+          git push
