@@ -39,3 +39,7 @@ It commits them only when they changed, so the history of `nightly/` is a log of
 
 - Behaviour scenarios for declared features: streams, archive, events, wait, networks, restart and kill, inspect field by field.
 - Client suites (testcontainers-go core, Podman's docker-py compat tests) run against both endpoints, comparing which tests pass.
+
+## License
+
+MIT, see `LICENSE`.
