@@ -1,0 +1,2348 @@
+[
+ {
+  "method": "GET",
+  "path": "/containers/json",
+  "op": "ContainerList",
+  "tag": "Container",
+  "answers": {
+   "docker": {
+    "status": 200,
+    "ctype": "application/json",
+    "body": "[]\n"
+   },
+   "kd-0.24.0": {
+    "status": 200,
+    "ctype": "application/json",
+    "body": "[]"
+   },
+   "kd-master": {
+    "status": 200,
+    "ctype": "application/json",
+    "body": "[]"
+   }
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/containers/create",
+  "op": "ContainerCreate",
+  "tag": "Container",
+  "answers": {
+   "docker": {
+    "status": 400,
+    "ctype": "application/json",
+    "body": "{\"message\":\"config cannot be empty in order to create a container\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 201,
+    "ctype": "application/json",
+    "body": "{\"Id\":\"d2d42e1ba9a9457a19bc21ad4444822a07470b3c509cd234b653d70623b5655c\",\"Warnings\":[]}"
+   },
+   "kd-master": {
+    "status": 201,
+    "ctype": "application/json",
+    "body": "{\"Id\":\"666701562c5941a8f44e0dc02920994d675766dd04388ebbaa0361eeef155feb\",\"Warnings\":[]}"
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/containers/{id}/json",
+  "op": "ContainerInspect",
+  "tag": "Container",
+  "answers": {
+   "docker": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"No such container: kdconf-nonexistent\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"container nonexistent not found\"}"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"container nonexistent not found\"}"
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/containers/{id}/top",
+  "op": "ContainerTop",
+  "tag": "Container",
+  "answers": {
+   "docker": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"No such container: kdconf-nonexistent\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 501,
+    "ctype": "",
+    "body": ""
+   },
+   "kd-master": {
+    "status": 501,
+    "ctype": "",
+    "body": ""
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/containers/{id}/logs",
+  "op": "ContainerLogs",
+  "tag": "Container",
+  "answers": {
+   "docker": {
+    "status": 400,
+    "ctype": "application/json",
+    "body": "{\"message\":\"must specify at least one of 'stdout' or 'stderr'\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"container kdconf-nonexistent not found\"}"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"container kdconf-nonexistent not found\"}"
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/containers/{id}/changes",
+  "op": "ContainerChanges",
+  "tag": "Container",
+  "answers": {
+   "docker": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"No such container: kdconf-nonexistent\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 501,
+    "ctype": "",
+    "body": ""
+   },
+   "kd-master": {
+    "status": 501,
+    "ctype": "",
+    "body": ""
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/containers/{id}/export",
+  "op": "ContainerExport",
+  "tag": "Container",
+  "answers": {
+   "docker": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"No such container: kdconf-nonexistent\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 501,
+    "ctype": "",
+    "body": ""
+   },
+   "kd-master": {
+    "status": 501,
+    "ctype": "",
+    "body": ""
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/containers/{id}/stats",
+  "op": "ContainerStats",
+  "tag": "Container",
+  "answers": {
+   "docker": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"No such container: kdconf-nonexistent\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 501,
+    "ctype": "",
+    "body": ""
+   },
+   "kd-master": {
+    "status": 501,
+    "ctype": "",
+    "body": ""
+   }
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/containers/{id}/resize",
+  "op": "ContainerResize",
+  "tag": "Container",
+  "answers": {
+   "docker": {
+    "status": 400,
+    "ctype": "application/json",
+    "body": "{\"message\":\"invalid resize height \\\"\\\": invalid syntax\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"container nonexistent not found\"}"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"container nonexistent not found\"}"
+   }
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/containers/{id}/start",
+  "op": "ContainerStart",
+  "tag": "Container",
+  "answers": {
+   "docker": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"No such container: kdconf-nonexistent\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"container kdconf-nonexistent not found\"}"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"container kdconf-nonexistent not found\"}"
+   }
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/containers/{id}/stop",
+  "op": "ContainerStop",
+  "tag": "Container",
+  "answers": {
+   "docker": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"No such container: kdconf-nonexistent\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"container kdconf-nonexistent not found\"}"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"container kdconf-nonexistent not found\"}"
+   }
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/containers/{id}/restart",
+  "op": "ContainerRestart",
+  "tag": "Container",
+  "answers": {
+   "docker": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"No such container: kdconf-nonexistent\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"container kdconf-nonexistent not found\"}"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"container kdconf-nonexistent not found\"}"
+   }
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/containers/{id}/kill",
+  "op": "ContainerKill",
+  "tag": "Container",
+  "answers": {
+   "docker": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"cannot kill container: kdconf-nonexistent: No such container: kdconf-nonexistent\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"container nonexistent not found\"}"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"container nonexistent not found\"}"
+   }
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/containers/{id}/update",
+  "op": "ContainerUpdate",
+  "tag": "Container",
+  "answers": {
+   "docker": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"No such container: kdconf-nonexistent\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 501,
+    "ctype": "",
+    "body": ""
+   },
+   "kd-master": {
+    "status": 501,
+    "ctype": "",
+    "body": ""
+   }
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/containers/{id}/rename",
+  "op": "ContainerRename",
+  "tag": "Container",
+  "answers": {
+   "docker": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"No such container: kdconf-nonexistent\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"container nonexistent not found\"}"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"container nonexistent not found\"}"
+   }
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/containers/{id}/pause",
+  "op": "ContainerPause",
+  "tag": "Container",
+  "answers": {
+   "docker": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"No such container: kdconf-nonexistent\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 501,
+    "ctype": "",
+    "body": ""
+   },
+   "kd-master": {
+    "status": 501,
+    "ctype": "",
+    "body": ""
+   }
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/containers/{id}/unpause",
+  "op": "ContainerUnpause",
+  "tag": "Container",
+  "answers": {
+   "docker": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"No such container: kdconf-nonexistent\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 501,
+    "ctype": "",
+    "body": ""
+   },
+   "kd-master": {
+    "status": 501,
+    "ctype": "",
+    "body": ""
+   }
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/containers/{id}/attach",
+  "op": "ContainerAttach",
+  "tag": "Container",
+  "answers": {
+   "docker": {
+    "status": 404,
+    "ctype": "application/vnd.docker.raw-stream",
+    "body": "No such container: kdconf-nonexistent\r\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"container nonexistent not found\"}"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"container nonexistent not found\"}"
+   }
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/containers/{id}/wait",
+  "op": "ContainerWait",
+  "tag": "Container",
+  "answers": {
+   "docker": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"No such container: kdconf-nonexistent\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"container nonexistent not found\"}"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"container nonexistent not found\"}"
+   }
+  }
+ },
+ {
+  "method": "DELETE",
+  "path": "/containers/{id}",
+  "op": "ContainerDelete",
+  "tag": "Container",
+  "answers": {
+   "docker": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"No such container: kdconf-nonexistent\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"container nonexistent not found\"}"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"container nonexistent not found\"}"
+   }
+  }
+ },
+ {
+  "method": "HEAD",
+  "path": "/containers/{id}/archive",
+  "op": "ContainerArchiveInfo",
+  "tag": "Container",
+  "answers": {
+   "docker": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": ""
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": ""
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": ""
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/containers/{id}/archive",
+  "op": "ContainerArchive",
+  "tag": "Container",
+  "answers": {
+   "docker": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"No such container: kdconf-nonexistent\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"container kdconf-nonexistent not found\"}"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"container kdconf-nonexistent not found\"}"
+   }
+  }
+ },
+ {
+  "method": "PUT",
+  "path": "/containers/{id}/archive",
+  "op": "PutContainerArchive",
+  "tag": "Container",
+  "answers": {
+   "docker": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"No such container: kdconf-nonexistent\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"container kdconf-nonexistent not found\"}"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"container kdconf-nonexistent not found\"}"
+   }
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/containers/prune",
+  "op": "ContainerPrune",
+  "tag": "Container",
+  "answers": {
+   "docker": {
+    "status": 200,
+    "ctype": "application/json",
+    "body": "{\"ContainersDeleted\":null,\"SpaceReclaimed\":0}\n"
+   },
+   "kd-0.24.0": {
+    "status": 501,
+    "ctype": "",
+    "body": ""
+   },
+   "kd-master": {
+    "status": 501,
+    "ctype": "",
+    "body": ""
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/images/json",
+  "op": "ImageList",
+  "tag": "Image",
+  "answers": {
+   "docker": {
+    "status": 200,
+    "ctype": "application/json",
+    "body": "[]\n"
+   },
+   "kd-0.24.0": {
+    "status": 200,
+    "ctype": "application/json",
+    "body": "[]"
+   },
+   "kd-master": {
+    "status": 200,
+    "ctype": "application/json",
+    "body": "[]"
+   }
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/build",
+  "op": "ImageBuild",
+  "tag": "Image",
+  "answers": {
+   "docker": {
+    "status": 500,
+    "ctype": "application/json",
+    "body": "{\"message\":\"Cannot locate specified Dockerfile: Dockerfile\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 501,
+    "ctype": "",
+    "body": ""
+   },
+   "kd-master": {
+    "status": 501,
+    "ctype": "",
+    "body": ""
+   }
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/build/prune",
+  "op": "BuildPrune",
+  "tag": "Image",
+  "answers": {
+   "docker": {
+    "status": 200,
+    "ctype": "application/json",
+    "body": "{\"CachesDeleted\":null,\"SpaceReclaimed\":0}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   }
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/images/create",
+  "op": "ImageCreate",
+  "tag": "Image",
+  "answers": {
+   "docker": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"pull access denied for kdconf-nonexistent, repository does not exist or may require 'docker login'\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 200,
+    "ctype": "application/json",
+    "body": "{\"status\":\"Download complete\"}"
+   },
+   "kd-master": {
+    "status": 200,
+    "ctype": "application/json",
+    "body": "{\"status\":\"Download complete\"}"
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/images/{name}/json",
+  "op": "ImageInspect",
+  "tag": "Image",
+  "answers": {
+   "docker": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"No such image: kdconf-nonexistent:latest\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 200,
+    "ctype": "application/json",
+    "body": "{\"Architecture\":\"arm64\",\"Config\":{\"Env\":[]},\"ContainerConfig\":{\"Image\":\"kdconf-nonexistent\"},\"Created\":\"2026-12-22T15:21:59Z\",\"Id\":\"kdconf-nonexistent\",\"Size\":0}"
+   },
+   "kd-master": {
+    "status": 200,
+    "ctype": "application/json",
+    "body": "{\"Architecture\":\"arm64\",\"Config\":{\"Env\":[]},\"ContainerConfig\":{\"Image\":\"kdconf-nonexistent\"},\"Created\":\"2026-12-22T15:21:59Z\",\"Id\":\"kdconf-nonexistent\",\"Size\":0}"
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/images/{name}/history",
+  "op": "ImageHistory",
+  "tag": "Image",
+  "answers": {
+   "docker": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"No such image: kdconf-nonexistent:latest\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 200,
+    "ctype": "application/json",
+    "body": "{\"Architecture\":\"arm64\",\"Config\":{\"Env\":[]},\"ContainerConfig\":{\"Image\":\"kdconf-nonexistent/history\"},\"Created\":\"2026-12-22T15:21:59Z\",\"Id\":\"kdconf-nonexistent/history\",\"Size\":0}"
+   },
+   "kd-master": {
+    "status": 200,
+    "ctype": "application/json",
+    "body": "{\"Architecture\":\"arm64\",\"Config\":{\"Env\":[]},\"ContainerConfig\":{\"Image\":\"kdconf-nonexistent/history\"},\"Created\":\"2026-12-22T15:21:59Z\",\"Id\":\"kdconf-nonexistent/history\",\"Size\":0}"
+   }
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/images/{name}/push",
+  "op": "ImagePush",
+  "tag": "Image",
+  "answers": {
+   "docker": {
+    "status": 200,
+    "ctype": "application/json",
+    "body": "{\"status\":\"The push refers to repository [docker.io/library/kdconf-nonexistent]\"}\r\n{\"error\":\"An image does not exist locally with the tag: kdconf-nonexistent\",\"errorDetail\":{\"code\":500,\"message\":\"An image does not exist locally with the tag: kdconf-nonexistent\"}}\r\n"
+   },
+   "kd-0.24.0": {
+    "status": 501,
+    "ctype": "",
+    "body": ""
+   },
+   "kd-master": {
+    "status": 501,
+    "ctype": "",
+    "body": ""
+   }
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/images/{name}/tag",
+  "op": "ImageTag",
+  "tag": "Image",
+  "answers": {
+   "docker": {
+    "status": 200,
+    "ctype": "",
+    "body": ""
+   },
+   "kd-0.24.0": {
+    "status": 501,
+    "ctype": "",
+    "body": ""
+   },
+   "kd-master": {
+    "status": 501,
+    "ctype": "",
+    "body": ""
+   }
+  }
+ },
+ {
+  "method": "DELETE",
+  "path": "/images/{name}",
+  "op": "ImageDelete",
+  "tag": "Image",
+  "answers": {
+   "docker": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"No such image: kdconf-nonexistent:latest\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/images/search",
+  "op": "ImageSearch",
+  "tag": "Image",
+  "answers": {
+   "docker": {
+    "status": 200,
+    "ctype": "application/json",
+    "body": "[{\"star_count\":1,\"is_official\":false,\"name\":\"nonexistent/jenkins-dood\",\"is_automated\":false,\"description\":\"Jenkins docker config with docker-out-of-the-docker and some additional preinstalled packages\"}]\n"
+   },
+   "kd-0.24.0": {
+    "status": 301,
+    "ctype": "text/html",
+    "body": "<a href=\"/images/search/?term=kdconf-nonexistent&amp;limit=1\">Moved Permanently</a>.\n\n"
+   },
+   "kd-master": {
+    "status": 301,
+    "ctype": "text/html",
+    "body": "<a href=\"/images/search/?term=kdconf-nonexistent&amp;limit=1\">Moved Permanently</a>.\n\n"
+   }
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/images/prune",
+  "op": "ImagePrune",
+  "tag": "Image",
+  "answers": {
+   "docker": {
+    "status": 200,
+    "ctype": "application/json",
+    "body": "{\"ImagesDeleted\":null,\"SpaceReclaimed\":0}\n"
+   },
+   "kd-0.24.0": {
+    "status": 201,
+    "ctype": "application/json",
+    "body": "{\"ImagesDeleted\":[],\"SpaceReclaimed\":0}"
+   },
+   "kd-master": {
+    "status": 201,
+    "ctype": "application/json",
+    "body": "{\"ImagesDeleted\":[],\"SpaceReclaimed\":0}"
+   }
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/auth",
+  "op": "SystemAuth",
+  "tag": "System",
+  "answers": {
+   "docker": {
+    "status": 200,
+    "ctype": "application/json",
+    "body": "{\"Status\":\"Login Succeeded\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/info",
+  "op": "SystemInfo",
+  "tag": "System",
+  "answers": {
+   "docker": {
+    "status": 200,
+    "ctype": "application/json",
+    "body": "{\"Architecture\":\"aarch64\",\"BridgeNfIp6tables\":false,\"BridgeNfIptables\":false,\"CDISpecDirs\":[\"/etc/cdi\",\"/var/run/cdi\"],\"CPUSet\":true,\"CPUShares\":true,\"CgroupDriver\":\"cgroupfs\",\"CgroupVersion\":\"2\",\"ContainerdCommit\":{\"Expected\":\"\",\"ID\":\"\"},\"Containers\":0,\"ContainersPaused\":0,\"ContainersRunning\":0,\"Co"
+   },
+   "kd-0.24.0": {
+    "status": 200,
+    "ctype": "application/json",
+    "body": "{\"ID\":\"com.joyrex2001.kubedock\",\"Labels\":[],\"MemTotal\":0,\"Name\":\"kubedock\",\"OperatingSystem\":\"kubernetes\",\"ServerVersion\":\"\\u003cundef\\u003e\"}"
+   },
+   "kd-master": {
+    "status": 200,
+    "ctype": "application/json",
+    "body": "{\"ID\":\"com.joyrex2001.kubedock\",\"Labels\":[],\"MemTotal\":0,\"Name\":\"kubedock\",\"OperatingSystem\":\"kubernetes\",\"ServerVersion\":\"\\u003cundef\\u003e\"}"
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/version",
+  "op": "SystemVersion",
+  "tag": "System",
+  "answers": {
+   "docker": {
+    "status": 200,
+    "ctype": "application/json",
+    "body": "{\"Platform\":{\"Name\":\"Docker Engine - Community\"},\"Version\":\"29.10.2\",\"ApiVersion\":\"1.57\",\"MinAPIVersion\":\"1.40\",\"Os\":\"linux\",\"Arch\":\"arm64\",\"Components\":[{\"Name\":\"Engine\",\"Version\":\"29.10.2\",\"Details\":{\"ApiVersion\":\"1.57\",\"Arch\":\"arm64\",\"BuildTime\":\"2026-12-10T20:26:01.000000000+00:00\",\"Experimental"
+   },
+   "kd-0.24.0": {
+    "status": 200,
+    "ctype": "application/json",
+    "body": "{\"ApiVersion\":\"1.44\",\"Arch\":\"arm64\",\"BuildTime\":\"\\u003cundef\\u003e\",\"GitCommit\":\"\\u003cundef\\u003e\",\"GoVersion\":\"go1.27.5\",\"MinAPIVersion\":\"1.25\",\"Os\":\"darwin\",\"Version\":\"1.25\"}"
+   },
+   "kd-master": {
+    "status": 200,
+    "ctype": "application/json",
+    "body": "{\"ApiVersion\":\"1.44\",\"Arch\":\"arm64\",\"BuildTime\":\"\\u003cundef\\u003e\",\"GitCommit\":\"\\u003cundef\\u003e\",\"GoVersion\":\"go1.27.5\",\"MinAPIVersion\":\"1.25\",\"Os\":\"darwin\",\"Version\":\"1.25\"}"
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/_ping",
+  "op": "SystemPing",
+  "tag": "System",
+  "answers": {
+   "docker": {
+    "status": 200,
+    "ctype": "text/plain",
+    "body": "OK"
+   },
+   "kd-0.24.0": {
+    "status": 200,
+    "ctype": "text/plain",
+    "body": "OK"
+   },
+   "kd-master": {
+    "status": 200,
+    "ctype": "text/plain",
+    "body": "OK"
+   }
+  }
+ },
+ {
+  "method": "HEAD",
+  "path": "/_ping",
+  "op": "SystemPingHead",
+  "tag": "System",
+  "answers": {
+   "docker": {
+    "status": 200,
+    "ctype": "text/plain",
+    "body": ""
+   },
+   "kd-0.24.0": {
+    "status": 200,
+    "ctype": "text/plain",
+    "body": ""
+   },
+   "kd-master": {
+    "status": 200,
+    "ctype": "text/plain",
+    "body": ""
+   }
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/commit",
+  "op": "ImageCommit",
+  "tag": "Image",
+  "answers": {
+   "docker": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"No such container: kdconf-nonexistent\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/system/df",
+  "op": "SystemDataUsage",
+  "tag": "System",
+  "answers": {
+   "docker": {
+    "status": 200,
+    "ctype": "application/json",
+    "body": "{\"Images\":[],\"Containers\":[],\"Volumes\":[],\"BuildCache\":[]}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/images/{name}/get",
+  "op": "ImageGet",
+  "tag": "Image",
+  "answers": {
+   "docker": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"No such image: kdconf-nonexistent:latest\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 200,
+    "ctype": "application/json",
+    "body": "{\"Architecture\":\"arm64\",\"Config\":{\"Env\":[]},\"ContainerConfig\":{\"Image\":\"kdconf-nonexistent/get\"},\"Created\":\"2026-12-22T15:22:00Z\",\"Id\":\"kdconf-nonexistent/get\",\"Size\":0}"
+   },
+   "kd-master": {
+    "status": 200,
+    "ctype": "application/json",
+    "body": "{\"Architecture\":\"arm64\",\"Config\":{\"Env\":[]},\"ContainerConfig\":{\"Image\":\"kdconf-nonexistent/get\"},\"Created\":\"2026-12-22T15:22:00Z\",\"Id\":\"kdconf-nonexistent/get\",\"Size\":0}"
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/images/get",
+  "op": "ImageGetAll",
+  "tag": "Image",
+  "answers": {
+   "docker": {
+    "status": 200,
+    "ctype": "application/x-tar",
+    "body": "index.json\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u00000000644\u00000000000\u00000000000\u000000000000132\u000000000000000\u0000011203\u0000 0\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000ustar\u000000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000"
+   },
+   "kd-0.24.0": {
+    "status": 301,
+    "ctype": "text/html",
+    "body": "<a href=\"/images/get/\">Moved Permanently</a>.\n\n"
+   },
+   "kd-master": {
+    "status": 301,
+    "ctype": "text/html",
+    "body": "<a href=\"/images/get/\">Moved Permanently</a>.\n\n"
+   }
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/images/load",
+  "op": "ImageLoad",
+  "tag": "Image",
+  "answers": {
+   "docker": {
+    "status": 200,
+    "ctype": "application/json",
+    "body": "{\"error\":\"unrecognized image format\",\"errorDetail\":{\"code\":500,\"message\":\"unrecognized image format\"}}\r\n"
+   },
+   "kd-0.24.0": {
+    "status": 501,
+    "ctype": "",
+    "body": ""
+   },
+   "kd-master": {
+    "status": 501,
+    "ctype": "",
+    "body": ""
+   }
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/containers/{id}/exec",
+  "op": "ContainerExec",
+  "tag": "Exec",
+  "answers": {
+   "docker": {
+    "status": 400,
+    "ctype": "application/json",
+    "body": "{\"message\":\"No exec command specified\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"container kdconf-nonexistent not found\"}"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"container kdconf-nonexistent not found\"}"
+   }
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/exec/{id}/start",
+  "op": "ExecStart",
+  "tag": "Exec",
+  "answers": {
+   "docker": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"No such exec instance: kdconf-nonexistent\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"exec kdconf-nonexistent not found\"}"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"exec kdconf-nonexistent not found\"}"
+   }
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/exec/{id}/resize",
+  "op": "ExecResize",
+  "tag": "Exec",
+  "answers": {
+   "docker": {
+    "status": 400,
+    "ctype": "application/json",
+    "body": "{\"message\":\"invalid resize height \\\"\\\": invalid syntax\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"exec kdconf-nonexistent not found\"}"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"exec kdconf-nonexistent not found\"}"
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/exec/{id}/json",
+  "op": "ExecInspect",
+  "tag": "Exec",
+  "answers": {
+   "docker": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"No such exec instance: kdconf-nonexistent\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"exec kdconf-nonexistent not found\"}"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"exec kdconf-nonexistent not found\"}"
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/volumes",
+  "op": "VolumeList",
+  "tag": "Volume",
+  "answers": {
+   "docker": {
+    "status": 200,
+    "ctype": "application/json",
+    "body": "{\"Volumes\":[],\"Warnings\":null}\n"
+   },
+   "kd-0.24.0": {
+    "status": 200,
+    "ctype": "application/json",
+    "body": "{\"Volumes\":[],\"Warnings\":[]}"
+   },
+   "kd-master": {
+    "status": 200,
+    "ctype": "application/json",
+    "body": "{\"Volumes\":[],\"Warnings\":[]}"
+   }
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/volumes/create",
+  "op": "VolumeCreate",
+  "tag": "Volume",
+  "answers": {
+   "docker": {
+    "status": 201,
+    "ctype": "application/json",
+    "body": "{\"CreatedAt\":\"2026-12-22T14:22:00Z\",\"Driver\":\"local\",\"Labels\":{\"com.docker.volume.anonymous\":\"\"},\"Mountpoint\":\"/var/lib/docker/volumes/8a56db4a4b0ab1fa1e2fdf7f1e82e63ad25b1860a9cd60f2ee4e556e59cab5c0/_data\",\"Name\":\"8a56db4a4b0ab1fa1e2fdf7f1e82e63ad25b1860a9cd60f2ee4e556e59cab5c0\",\"Options\":null,\"Sco"
+   },
+   "kd-0.24.0": {
+    "status": 201,
+    "ctype": "application/json",
+    "body": "{\"CreatedAt\":\"2026-12-22T15:22:00+01:00\",\"Driver\":\"local\",\"Labels\":{},\"Mountpoint\":\"\",\"Name\":\"1fe89b3eff0d1a2ddcc4b8083b50e472b52cbc5fe8c839cf0902b6231116aa37\",\"Options\":{},\"Scope\":\"local\"}"
+   },
+   "kd-master": {
+    "status": 201,
+    "ctype": "application/json",
+    "body": "{\"CreatedAt\":\"2026-12-22T15:22:00+01:00\",\"Driver\":\"local\",\"Labels\":{},\"Mountpoint\":\"\",\"Name\":\"14284f7bc2ea637ece06486a2de7474b7b4737d4057a571d8862ca67be026ec0\",\"Options\":{},\"Scope\":\"local\"}"
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/volumes/{name}",
+  "op": "VolumeInspect",
+  "tag": "Volume",
+  "answers": {
+   "docker": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"get kdconf-nonexistent: no such volume\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"volume kdconf-nonexistent not found\"}"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"volume kdconf-nonexistent not found\"}"
+   }
+  }
+ },
+ {
+  "method": "PUT",
+  "path": "/volumes/{name}",
+  "op": "VolumeUpdate",
+  "tag": "Volume",
+  "answers": {
+   "docker": {
+    "status": 503,
+    "ctype": "application/json",
+    "body": "{\"message\":\"volume update only valid for cluster volumes, but swarm is unavailable\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   }
+  }
+ },
+ {
+  "method": "DELETE",
+  "path": "/volumes/{name}",
+  "op": "VolumeDelete",
+  "tag": "Volume",
+  "answers": {
+   "docker": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"get kdconf-nonexistent: no such volume\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"volume kdconf-nonexistent not found\"}"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"volume kdconf-nonexistent not found\"}"
+   }
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/volumes/prune",
+  "op": "VolumePrune",
+  "tag": "Volume",
+  "answers": {
+   "docker": {
+    "status": 200,
+    "ctype": "application/json",
+    "body": "{\"VolumesDeleted\":[\"8a56db4a4b0ab1fa1e2fdf7f1e82e63ad25b1860a9cd60f2ee4e556e59cab5c0\"],\"SpaceReclaimed\":0}\n"
+   },
+   "kd-0.24.0": {
+    "status": 200,
+    "ctype": "application/json",
+    "body": "{\"SpaceReclaimed\":0,\"VolumesDeleted\":[\"1fe89b3eff0d1a2ddcc4b8083b50e472b52cbc5fe8c839cf0902b6231116aa37\"]}"
+   },
+   "kd-master": {
+    "status": 200,
+    "ctype": "application/json",
+    "body": "{\"SpaceReclaimed\":0,\"VolumesDeleted\":[\"14284f7bc2ea637ece06486a2de7474b7b4737d4057a571d8862ca67be026ec0\"]}"
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/networks",
+  "op": "NetworkList",
+  "tag": "Network",
+  "answers": {
+   "docker": {
+    "status": 200,
+    "ctype": "application/json",
+    "body": "[{\"Name\":\"none\",\"Id\":\"e955350ba6bc530cca6a6ebc68bdc904c2ce3af5078d3da11e84720c52a1c0c2\",\"Created\":\"2026-12-22T14:21:29.274849734Z\",\"Scope\":\"local\",\"Driver\":\"null\",\"EnableIPv4\":true,\"EnableIPv6\":false,\"IPAM\":{\"Driver\":\"default\",\"Options\":null,\"Config\":null},\"Internal\":false,\"Attachable\":false,\"Ingres"
+   },
+   "kd-0.24.0": {
+    "status": 200,
+    "ctype": "application/json",
+    "body": "[{\"Attachable\":true,\"Containers\":{\"d2d42e1ba9a9457a19bc21ad4444822a07470b3c509cd234b653d70623b5655c\":{\"Name\":\"\"}},\"Driver\":\"bridge\",\"ID\":\"4b0f615ea6e75b061dc99a95bd572b367eef9b6da9b8c2b72674958abb378232\",\"Labels\":null,\"Name\":\"bridge\",\"Scope\":\"local\"},{\"Attachable\":true,\"Containers\":{},\"Driver\":\"brid"
+   },
+   "kd-master": {
+    "status": 200,
+    "ctype": "application/json",
+    "body": "[{\"Attachable\":true,\"Containers\":{},\"Driver\":\"bridge\",\"ID\":\"3e6dd9a7dbd8d5d4e4b1c4c996ceadb9d5f944f88b6a09fafb90270d00f0577b\",\"Labels\":null,\"Name\":\"host\",\"Scope\":\"local\"},{\"Attachable\":true,\"Containers\":{\"666701562c5941a8f44e0dc02920994d675766dd04388ebbaa0361eeef155feb\":{\"Name\":\"\"}},\"Driver\":\"bridge"
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/networks/{id}",
+  "op": "NetworkInspect",
+  "tag": "Network",
+  "answers": {
+   "docker": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"network kdconf-nonexistent not found\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"network kdconf-nonexistent not found\"}"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"network kdconf-nonexistent not found\"}"
+   }
+  }
+ },
+ {
+  "method": "DELETE",
+  "path": "/networks/{id}",
+  "op": "NetworkDelete",
+  "tag": "Network",
+  "answers": {
+   "docker": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"network kdconf-nonexistent not found\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"network kdconf-nonexistent not found\"}"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"network kdconf-nonexistent not found\"}"
+   }
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/networks/create",
+  "op": "NetworkCreate",
+  "tag": "Network",
+  "answers": {
+   "docker": {
+    "status": 400,
+    "ctype": "application/json",
+    "body": "{\"message\":\"invalid name: name is empty\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 500,
+    "ctype": "application/json",
+    "body": "{\"message\":\"missing value for index 'name'\"}"
+   },
+   "kd-master": {
+    "status": 500,
+    "ctype": "application/json",
+    "body": "{\"message\":\"missing value for index 'name'\"}"
+   }
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/networks/{id}/connect",
+  "op": "NetworkConnect",
+  "tag": "Network",
+  "answers": {
+   "docker": {
+    "status": 400,
+    "ctype": "application/json",
+    "body": "{\"message\":\"invalid name or ID supplied: \\\"\\\"\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"network kdconf-nonexistent not found\"}"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"network kdconf-nonexistent not found\"}"
+   }
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/networks/{id}/disconnect",
+  "op": "NetworkDisconnect",
+  "tag": "Network",
+  "answers": {
+   "docker": {
+    "status": 400,
+    "ctype": "application/json",
+    "body": "{\"message\":\"invalid name or ID supplied: \\\"\\\"\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"network kdconf-nonexistent not found\"}"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"network kdconf-nonexistent not found\"}"
+   }
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/networks/prune",
+  "op": "NetworkPrune",
+  "tag": "Network",
+  "answers": {
+   "docker": {
+    "status": 200,
+    "ctype": "application/json",
+    "body": "{\"NetworksDeleted\":null}\n"
+   },
+   "kd-0.24.0": {
+    "status": 201,
+    "ctype": "application/json",
+    "body": "{\"NetworksDeleted\":[]}"
+   },
+   "kd-master": {
+    "status": 201,
+    "ctype": "application/json",
+    "body": "{\"NetworksDeleted\":[]}"
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/plugins",
+  "op": "PluginList",
+  "tag": "Plugin",
+  "answers": {
+   "docker": {
+    "status": 200,
+    "ctype": "application/json",
+    "body": "[]\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/plugins/privileges",
+  "op": "GetPluginPrivileges",
+  "tag": "Plugin",
+  "answers": {
+   "docker": {
+    "status": 500,
+    "ctype": "application/json",
+    "body": "{\"message\":\"error resolving plugin reference: pull access denied, repository does not exist or may require authorization: server message: insufficient_scope: authorization failed\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   }
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/plugins/pull",
+  "op": "PluginPull",
+  "tag": "Plugin",
+  "answers": {
+   "docker": {
+    "status": 400,
+    "ctype": "application/json",
+    "body": "{\"message\":\"invalid JSON: json: cannot unmarshal object into Go value of type plugin.Privileges\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/plugins/{name}/json",
+  "op": "PluginInspect",
+  "tag": "Plugin",
+  "answers": {
+   "docker": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"plugin \\\"kdconf-nonexistent\\\" not found\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   }
+  }
+ },
+ {
+  "method": "DELETE",
+  "path": "/plugins/{name}",
+  "op": "PluginDelete",
+  "tag": "Plugin",
+  "answers": {
+   "docker": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"plugin \\\"kdconf-nonexistent\\\" not found\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   }
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/plugins/{name}/enable",
+  "op": "PluginEnable",
+  "tag": "Plugin",
+  "answers": {
+   "docker": {
+    "status": 400,
+    "ctype": "application/json",
+    "body": "{\"message\":\"strconv.Atoi: parsing \\\"\\\": invalid syntax\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   }
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/plugins/{name}/disable",
+  "op": "PluginDisable",
+  "tag": "Plugin",
+  "answers": {
+   "docker": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"plugin \\\"kdconf-nonexistent\\\" not found\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   }
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/plugins/{name}/upgrade",
+  "op": "PluginUpgrade",
+  "tag": "Plugin",
+  "answers": {
+   "docker": {
+    "status": 400,
+    "ctype": "application/json",
+    "body": "{\"message\":\"invalid JSON: json: cannot unmarshal object into Go value of type plugin.Privileges\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   }
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/plugins/create",
+  "op": "PluginCreate",
+  "tag": "Plugin",
+  "answers": {
+   "docker": {
+    "status": 500,
+    "ctype": "application/json",
+    "body": "{\"message\":\"failed to read from tar: unexpected EOF\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   }
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/plugins/{name}/push",
+  "op": "PluginPush",
+  "tag": "Plugin",
+  "answers": {
+   "docker": {
+    "status": 404,
+    "ctype": "application/json",
+    "body": "{\"message\":\"plugin \\\"kdconf-nonexistent\\\" not found\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   }
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/plugins/{name}/set",
+  "op": "PluginSet",
+  "tag": "Plugin",
+  "answers": {
+   "docker": {
+    "status": 400,
+    "ctype": "application/json",
+    "body": "{\"message\":\"invalid JSON: json: cannot unmarshal object into Go value of type []string\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/nodes",
+  "op": "NodeList",
+  "tag": "Node",
+  "answers": {
+   "docker": {
+    "status": 503,
+    "ctype": "application/json",
+    "body": "{\"message\":\"This node is not a swarm manager. Use \\\"docker swarm init\\\" or \\\"docker swarm join\\\" to connect this node to swarm and try again.\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/nodes/{id}",
+  "op": "NodeInspect",
+  "tag": "Node",
+  "answers": {
+   "docker": {
+    "status": 503,
+    "ctype": "application/json",
+    "body": "{\"message\":\"This node is not a swarm manager. Use \\\"docker swarm init\\\" or \\\"docker swarm join\\\" to connect this node to swarm and try again.\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   }
+  }
+ },
+ {
+  "method": "DELETE",
+  "path": "/nodes/{id}",
+  "op": "NodeDelete",
+  "tag": "Node",
+  "answers": {
+   "docker": {
+    "status": 503,
+    "ctype": "application/json",
+    "body": "{\"message\":\"This node is not a swarm manager. Use \\\"docker swarm init\\\" or \\\"docker swarm join\\\" to connect this node to swarm and try again.\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   }
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/nodes/{id}/update",
+  "op": "NodeUpdate",
+  "tag": "Node",
+  "answers": {
+   "docker": {
+    "status": 400,
+    "ctype": "application/json",
+    "body": "{\"message\":\"invalid node version '': strconv.ParseUint: parsing \\\"\\\": invalid syntax\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/swarm",
+  "op": "SwarmInspect",
+  "tag": "Swarm",
+  "answers": {
+   "docker": {
+    "status": 503,
+    "ctype": "application/json",
+    "body": "{\"message\":\"This node is not a swarm manager. Use \\\"docker swarm init\\\" or \\\"docker swarm join\\\" to connect this node to swarm and try again.\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   }
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/swarm/leave",
+  "op": "SwarmLeave",
+  "tag": "Swarm",
+  "answers": {
+   "docker": {
+    "status": 503,
+    "ctype": "application/json",
+    "body": "{\"message\":\"This node is not part of a swarm\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   }
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/swarm/update",
+  "op": "SwarmUpdate",
+  "tag": "Swarm",
+  "answers": {
+   "docker": {
+    "status": 400,
+    "ctype": "application/json",
+    "body": "{\"message\":\"invalid swarm version '': strconv.ParseUint: parsing \\\"\\\": invalid syntax\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/swarm/unlockkey",
+  "op": "SwarmUnlockkey",
+  "tag": "Swarm",
+  "answers": {
+   "docker": {
+    "status": 503,
+    "ctype": "application/json",
+    "body": "{\"message\":\"This node is not a swarm manager. Use \\\"docker swarm init\\\" or \\\"docker swarm join\\\" to connect this node to swarm and try again.\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   }
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/swarm/unlock",
+  "op": "SwarmUnlock",
+  "tag": "Swarm",
+  "answers": {
+   "docker": {
+    "status": 503,
+    "ctype": "application/json",
+    "body": "{\"message\":\"This node is not a swarm manager. Use \\\"docker swarm init\\\" or \\\"docker swarm join\\\" to connect this node to swarm and try again.\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/services",
+  "op": "ServiceList",
+  "tag": "Service",
+  "answers": {
+   "docker": {
+    "status": 503,
+    "ctype": "application/json",
+    "body": "{\"message\":\"This node is not a swarm manager. Use \\\"docker swarm init\\\" or \\\"docker swarm join\\\" to connect this node to swarm and try again.\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   }
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/services/create",
+  "op": "ServiceCreate",
+  "tag": "Service",
+  "answers": {
+   "docker": {
+    "status": 503,
+    "ctype": "application/json",
+    "body": "{\"message\":\"This node is not a swarm manager. Use \\\"docker swarm init\\\" or \\\"docker swarm join\\\" to connect this node to swarm and try again.\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/services/{id}",
+  "op": "ServiceInspect",
+  "tag": "Service",
+  "answers": {
+   "docker": {
+    "status": 503,
+    "ctype": "application/json",
+    "body": "{\"message\":\"This node is not a swarm manager. Use \\\"docker swarm init\\\" or \\\"docker swarm join\\\" to connect this node to swarm and try again.\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   }
+  }
+ },
+ {
+  "method": "DELETE",
+  "path": "/services/{id}",
+  "op": "ServiceDelete",
+  "tag": "Service",
+  "answers": {
+   "docker": {
+    "status": 503,
+    "ctype": "application/json",
+    "body": "{\"message\":\"This node is not a swarm manager. Use \\\"docker swarm init\\\" or \\\"docker swarm join\\\" to connect this node to swarm and try again.\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   }
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/services/{id}/update",
+  "op": "ServiceUpdate",
+  "tag": "Service",
+  "answers": {
+   "docker": {
+    "status": 400,
+    "ctype": "application/json",
+    "body": "{\"message\":\"invalid service version '': strconv.ParseUint: parsing \\\"\\\": invalid syntax\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/services/{id}/logs",
+  "op": "ServiceLogs",
+  "tag": "Service",
+  "answers": {
+   "docker": {
+    "status": 400,
+    "ctype": "application/json",
+    "body": "{\"message\":\"must specify at least one of 'stdout' or 'stderr'\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/tasks",
+  "op": "TaskList",
+  "tag": "Task",
+  "answers": {
+   "docker": {
+    "status": 503,
+    "ctype": "application/json",
+    "body": "{\"message\":\"This node is not a swarm manager. Use \\\"docker swarm init\\\" or \\\"docker swarm join\\\" to connect this node to swarm and try again.\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/tasks/{id}",
+  "op": "TaskInspect",
+  "tag": "Task",
+  "answers": {
+   "docker": {
+    "status": 503,
+    "ctype": "application/json",
+    "body": "{\"message\":\"This node is not a swarm manager. Use \\\"docker swarm init\\\" or \\\"docker swarm join\\\" to connect this node to swarm and try again.\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/tasks/{id}/logs",
+  "op": "TaskLogs",
+  "tag": "Task",
+  "answers": {
+   "docker": {
+    "status": 400,
+    "ctype": "application/json",
+    "body": "{\"message\":\"must specify at least one of 'stdout' or 'stderr'\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/secrets",
+  "op": "SecretList",
+  "tag": "Secret",
+  "answers": {
+   "docker": {
+    "status": 503,
+    "ctype": "application/json",
+    "body": "{\"message\":\"This node is not a swarm manager. Use \\\"docker swarm init\\\" or \\\"docker swarm join\\\" to connect this node to swarm and try again.\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   }
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/secrets/create",
+  "op": "SecretCreate",
+  "tag": "Secret",
+  "answers": {
+   "docker": {
+    "status": 503,
+    "ctype": "application/json",
+    "body": "{\"message\":\"This node is not a swarm manager. Use \\\"docker swarm init\\\" or \\\"docker swarm join\\\" to connect this node to swarm and try again.\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/secrets/{id}",
+  "op": "SecretInspect",
+  "tag": "Secret",
+  "answers": {
+   "docker": {
+    "status": 503,
+    "ctype": "application/json",
+    "body": "{\"message\":\"This node is not a swarm manager. Use \\\"docker swarm init\\\" or \\\"docker swarm join\\\" to connect this node to swarm and try again.\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   }
+  }
+ },
+ {
+  "method": "DELETE",
+  "path": "/secrets/{id}",
+  "op": "SecretDelete",
+  "tag": "Secret",
+  "answers": {
+   "docker": {
+    "status": 503,
+    "ctype": "application/json",
+    "body": "{\"message\":\"This node is not a swarm manager. Use \\\"docker swarm init\\\" or \\\"docker swarm join\\\" to connect this node to swarm and try again.\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   }
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/secrets/{id}/update",
+  "op": "SecretUpdate",
+  "tag": "Secret",
+  "answers": {
+   "docker": {
+    "status": 400,
+    "ctype": "application/json",
+    "body": "{\"message\":\"invalid secret version\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/configs",
+  "op": "ConfigList",
+  "tag": "Config",
+  "answers": {
+   "docker": {
+    "status": 503,
+    "ctype": "application/json",
+    "body": "{\"message\":\"This node is not a swarm manager. Use \\\"docker swarm init\\\" or \\\"docker swarm join\\\" to connect this node to swarm and try again.\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   }
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/configs/create",
+  "op": "ConfigCreate",
+  "tag": "Config",
+  "answers": {
+   "docker": {
+    "status": 503,
+    "ctype": "application/json",
+    "body": "{\"message\":\"This node is not a swarm manager. Use \\\"docker swarm init\\\" or \\\"docker swarm join\\\" to connect this node to swarm and try again.\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/configs/{id}",
+  "op": "ConfigInspect",
+  "tag": "Config",
+  "answers": {
+   "docker": {
+    "status": 503,
+    "ctype": "application/json",
+    "body": "{\"message\":\"This node is not a swarm manager. Use \\\"docker swarm init\\\" or \\\"docker swarm join\\\" to connect this node to swarm and try again.\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   }
+  }
+ },
+ {
+  "method": "DELETE",
+  "path": "/configs/{id}",
+  "op": "ConfigDelete",
+  "tag": "Config",
+  "answers": {
+   "docker": {
+    "status": 503,
+    "ctype": "application/json",
+    "body": "{\"message\":\"This node is not a swarm manager. Use \\\"docker swarm init\\\" or \\\"docker swarm join\\\" to connect this node to swarm and try again.\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   }
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/configs/{id}/update",
+  "op": "ConfigUpdate",
+  "tag": "Config",
+  "answers": {
+   "docker": {
+    "status": 400,
+    "ctype": "application/json",
+    "body": "{\"message\":\"invalid config version\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/distribution/{name}/json",
+  "op": "DistributionInspect",
+  "tag": "Distribution",
+  "answers": {
+   "docker": {
+    "status": 403,
+    "ctype": "application/json",
+    "body": "{\"message\":\"errors:\\ndenied: requested access to the resource is denied\\nunauthorized: authentication required\\n\"}\n"
+   },
+   "kd-0.24.0": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   },
+   "kd-master": {
+    "status": 404,
+    "ctype": "text/plain",
+    "body": "404 page not found"
+   }
+  }
+ }
+]

@@ -1,0 +1,42 @@
+### docker system df
+[exit 1] Error response from daemon: 404 page not found|
+### docker image history alpine:3.22
+[exit 1] json: cannot unmarshal object into Go value of type []image.HistoryResponseItem|
+### docker search --limit 1 alpine
+[exit 1] invalid character '<' looking for beginning of value|
+### docker top kdc-t
+[exit 1] request returned 501 Not Implemented for API route and version http://127.0.0.1:2491/v1.44/containers/kdc-t/top, check if the server supports the requested API version|
+### docker stats --no-stream kdc-t
+[exit 1] request returned 501 Not Implemented for API route and version http://127.0.0.1:2491/v1.44/containers/kdc-t/stats?stream=false, check if the server supports the requested API version|
+### docker pause kdc-t
+[exit 1] request returned 501 Not Implemented for API route and version http://127.0.0.1:2491/v1.44/containers/kdc-t/pause, check if the server supports the requested API version|
+### docker update --memory 64m kdc-t
+[exit 1] request returned 501 Not Implemented for API route and version http://127.0.0.1:2491/v1.44/containers/kdc-t/update, check if the server supports the requested API version|
+### docker container diff kdc-t
+[exit 1] request returned 501 Not Implemented for API route and version http://127.0.0.1:2491/v1.44/containers/kdc-t/changes, check if the server supports the requested API version|
+### docker export kdc-t > /dev/null
+[exit 1] request returned 501 Not Implemented for API route and version http://127.0.0.1:2491/v1.44/containers/kdc-t/export, check if the server supports the requested API version|
+### docker commit kdc-t kdconf/commit:1
+[exit 1] Error response from daemon: 404 page not found|
+### docker tag alpine:3.22 kdconf/tag:1
+[exit 1] request returned 501 Not Implemented for API route and version http://127.0.0.1:2491/v1.44/images/alpine:3.22/tag?repo=docker.io%2Fkdconf%2Ftag&tag=1, check if the server supports the requested API ve|
+### docker save -o /dev/null alpine:3.22
+[exit 1] failed to save image: cannot write to a character device file|
+### printf 'FROM alpine:3.22\n' | docker build -q -
+[exit 1] WARNING: No output specified with docker-container driver. Build result will only remain in the build cache. To push result image into registry use --push or to load image into docker use --load|ERROR: failed to build: failed to solve: failed to read dockerfile: failed to mount /tmp/buildkit-mount3534174894: [{Type:bind Source:/var/lib/buildkit/runc-native/snapshots/snapshots/1 Target: Option|
+### docker plugin ls
+[exit 1] Error response from daemon: 404 page not found|
+### docker node ls
+[exit 1] Error response from daemon: 404 page not found|
+### docker container prune -f
+[exit 1] request returned 501 Not Implemented for API route and version http://127.0.0.1:2491/v1.44/containers/prune, check if the server supports the requested API version|
+### docker rmi kdconf/does-not-exist:1
+[exit 1] Error response from daemon: 404 page not found|
+### docker rmi alpine:3.22
+[exit 1] Error response from daemon: 404 page not found|
+### docker image inspect kdconf/does-not-exist:1 --format '{{.Id}}'
+[exit 0] kdconf/does-not-exist:1|
+### docker pull kdconf/does-not-exist:1
+[exit 0] Download complete|docker.io/kdconf/does-not-exist:1|
+### docker run --rm kdconf/does-not-exist:1 true
+[exit 1] unable to upgrade to tcp, received 500|

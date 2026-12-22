@@ -1,0 +1,42 @@
+### docker system df
+[exit 0] TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE|Images          1         1         14.4MB    0B (0%)|Containers      1         1         0B        0B|
+### docker image history alpine:3.22
+[exit 0] IMAGE          CREATED       CREATED BY                                      SIZE      COMMENT|49340b346798   6 weeks ago   CMD ["/bin/sh"]                                 0B        buildkit.dockerfile.v0|<missing>      6 weeks ago   ADD alpine-minirootfs-3.22.8-aarch64.tar.gz …   10.2MB    buildkit.dockerfile.v0|
+### docker search --limit 1 alpine
+[exit 0] NAME      DESCRIPTION                                     STARS     OFFICIAL|alpine    A minimal Docker image based on Alpine Linux…   11588     [OK]|
+### docker top kdc-t
+[exit 0] PID                 USER                TIME                COMMAND|270                 root                0:00                sleep 600|
+### docker stats --no-stream kdc-t
+[exit 0] CONTAINER ID   NAME      CPU %     MEM USAGE / LIMIT     MEM %     NET I/O      BLOCK I/O   PIDS|710adc0f4259   kdc-t     0.00%     1.289MiB / 11.73GiB   0.01%     842B / 84B   0B / 0B     1|
+### docker pause kdc-t
+[exit 0] kdc-t|
+### docker update --memory 64m kdc-t
+[exit 1] Error response from daemon: Cannot update container 710adc0f425941e8b287e0348db0ef809d3119b3e03accc9a8e11b1522dab1b1: Memory limit should be smaller than already set memoryswap limit, update the memor|
+### docker container diff kdc-t
+[exit 0] |
+### docker export kdc-t > /dev/null
+[exit 0] |
+### docker commit kdc-t kdconf/commit:1
+[exit 0] sha256:3b78406aceeecc3b0064fd1338b51a97d274da574e89565bd9122c73d62fdeb8|
+### docker tag alpine:3.22 kdconf/tag:1
+[exit 0] |
+### docker save -o /dev/null alpine:3.22
+[exit 1] failed to save image: cannot write to a character device file|
+### printf 'FROM alpine:3.22\n' | docker build -q -
+[exit 0] sha256:27b3fda810526a3c8a37e559afe41d48364023acf80b03bea7a61eda3c2b546d|
+### docker plugin ls
+[exit 0] ID        NAME      DESCRIPTION   ENABLED|
+### docker node ls
+[exit 1] Error response from daemon: This node is not a swarm manager. Use "docker swarm init" or "docker swarm join" to connect this node to swarm and try again.|
+### docker container prune -f
+[exit 0] Total reclaimed space: 0B|
+### docker rmi kdconf/does-not-exist:1
+[exit 1] Error response from daemon: No such image: kdconf/does-not-exist:1|
+### docker rmi alpine:3.22
+[exit 0] Untagged: alpine:3.22|
+### docker image inspect kdconf/does-not-exist:1 --format '{{.Id}}'
+[exit 1] |Error response from daemon: No such image: kdconf/does-not-exist:1|
+### docker pull kdconf/does-not-exist:1
+[exit 1] Error response from daemon: pull access denied for kdconf/does-not-exist, repository does not exist or may require 'docker login'|
+### docker run --rm kdconf/does-not-exist:1 true
+[exit 125] Unable to find image 'kdconf/does-not-exist:1' locally|docker: Error response from daemon: pull access denied for kdconf/does-not-exist, repository does not exist or may require 'docker login'||

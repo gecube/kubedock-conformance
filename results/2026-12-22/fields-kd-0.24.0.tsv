@@ -1,0 +1,28 @@
+control	0 k ok 
+--privileged	CapEff:	00000000a80425fb 
+--cap-add NET_ADMIN	CapEff:	00000000a80425fb 
+--cap-drop ALL	CapEff:	00000000a80425fb 
+--read-only	writable 
+--tmpfs /data	0 
+--add-host	0 
+--dns	0 
+--shm-size 256m	65536 
+--ulimit nofile	1073741816 
+--init	cat 
+--sysctl	0 
+--pids-limit 50	14454 
+--memory 64m	max 
+--cpus 0.5	max 100000 
+--user 1234	1234 
+--workdir /tmp	/ 
+--hostname	kdc-host 
+--domainname	(none) 
+--group-add 4321	0 1 2 3 4 6 10 11 20 26 27 
+--oom-score-adj 500	1000 
+--security-opt seccomp=unconfined	Seccomp:	0 
+--network none	docker: Error response from daemon: {"message":"network none not found"}  Run 'docker run --help' for more information 
+--device /dev/fuse	docker: unknown server OS:   Run 'docker run --help' for more information 
+--stop-signal (inspect)	ok 
+--health-cmd (State.Health)	healthy
+--stop-signal (Config.StopSignal)	[]
+stop -t 2 (seconds taken)	0

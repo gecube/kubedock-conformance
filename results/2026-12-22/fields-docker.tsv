@@ -1,0 +1,28 @@
+control	Unable to find image 'alpine:3.22' locally 3.22: Pulling from library/alpine Digest: sha256:49340b346798875b5592e5d42024
+--privileged	CapEff:	000001ffffffffff 
+--cap-add NET_ADMIN	CapEff:	00000000a80435fb 
+--cap-drop ALL	CapEff:	0000000000000000 
+--read-only	read-only 
+--tmpfs /data	1 
+--add-host	1 
+--dns	1 
+--shm-size 256m	262144 
+--ulimit nofile	1024 
+--init	docker-init 
+--sysctl	1234 
+--pids-limit 50	50 
+--memory 64m	67108864 
+--cpus 0.5	50000 100000 
+--user 1234	1234 
+--workdir /tmp	/tmp 
+--hostname	kdc-host 
+--domainname	kdc.example 
+--group-add 4321	0 1 2 3 4 6 10 11 20 26 27 4321 
+--oom-score-adj 500	500 
+--security-opt seccomp=unconfined	Seccomp:	0 
+--network none	lo 
+--device /dev/fuse	/dev/fuse 
+--stop-signal (inspect)	ok 
+--health-cmd (State.Health)	healthy
+--stop-signal (Config.StopSignal)	[SIGUSR1]
+stop -t 2 (seconds taken)	2
