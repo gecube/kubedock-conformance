@@ -1,6 +1,6 @@
 # kubedock master vs Docker Engine
 
-kubedock `master` (98cc509), reference dockerd 29.10.2 (called at /v1.44), docker cli 28.0.4, kind node v1.37.0. Raw results are in the workflow artifact.
+kubedock `master` (43dc423), reference dockerd 29.10.2 (called at /v1.44), docker cli 28.0.4, kind node v1.37.0. Raw results are in the workflow artifact.
 
 ## Endpoints: every API 1.44 operation, with an id that does not exist and an empty body
 
@@ -116,11 +116,11 @@ kubedock `master` (98cc509), reference dockerd 29.10.2 (called at /v1.44), docke
 | `docker pull kdconf/does-not-exist:1` | 1 | 0 **≠** | Download complete |
 | `docker run --rm kdconf/does-not-exist:1 true` | 125 | 1 **≠** | unable to upgrade to tcp, received 500 |
 
-## docker run flags, observed inside the container (3 of 26 the same as docker)
+## docker run flags, observed inside the container (4 of 26 the same as docker)
 
 | flag | docker | kubedock | verdict |
 |---|---|---|---|
-| `control` | 0 4 ok | 0 k ok | differs |
+| `control` | 0 ok | 0 ok | same |
 | `--privileged` | CapEff:	000001ffffffffff | CapEff:	00000000a80425fb | differs |
 | `--cap-add NET_ADMIN` | CapEff:	00000000a80435fb | CapEff:	00000000a80425fb | differs |
 | `--cap-drop ALL` | CapEff:	0000000000000000 | CapEff:	00000000a80425fb | differs |
@@ -132,7 +132,7 @@ kubedock `master` (98cc509), reference dockerd 29.10.2 (called at /v1.44), docke
 | `--ulimit nofile` | 1024 | 1073741816 | differs |
 | `--init` | docker-init | cat | differs |
 | `--sysctl` | 1234 | 0 | differs |
-| `--pids-limit 50` | 50 | 2615 | differs |
+| `--pids-limit 50` | 50 | 2614 | differs |
 | `--memory 64m` | 67108864 | max | differs |
 | `--cpus 0.5` | 50000 100000 | max 100000 | differs |
 | `--user 1234` | 1234 | 1234 | same |

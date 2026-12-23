@@ -106,7 +106,7 @@ kubedock `0.24.0` (745569b), reference dockerd 29.10.2 (called at /v1.44), docke
 | `docker commit kdc-t kdconf/commit:1` | 0 | 1 **≠** | Error response from daemon: 404 page not found |
 | `docker tag alpine:3.22 kdconf/tag:1` | 0 | 1 **≠** | request returned 501 Not Implemented for API route and version http://<kubedock>/v1.44/images/alpine:3.22/tag?repo=kdconf%2Ftag&tag=1, check |
 | `docker save alpine:3.22 > /dev/null` | 0 | 0 |  |
-| `printf 'FROM alpine:3.22\n' \| docker build -q -` | 0 | 1 **≠** | 2026/12/22 14:50:29 http2: server connection error from localhost: connection error: PROTOCOL_ERROR |
+| `printf 'FROM alpine:3.22\n' \| docker build -q -` | 0 | 1 **≠** | WARNING: No output specified with docker-container driver. Build result will only remain in the build cache. To push result image into regis |
 | `docker plugin ls` | 0 | 1 **≠** | Error response from daemon: 404 page not found |
 | `docker node ls` | 1 | 1 | Error response from daemon: 404 page not found |
 | `docker container prune -f` | 0 | 1 **≠** | request returned 501 Not Implemented for API route and version http://<kubedock>/v1.44/containers/prune, check if the server supports the re |
@@ -116,11 +116,11 @@ kubedock `0.24.0` (745569b), reference dockerd 29.10.2 (called at /v1.44), docke
 | `docker pull kdconf/does-not-exist:1` | 1 | 0 **≠** | Download complete |
 | `docker run --rm kdconf/does-not-exist:1 true` | 125 | 1 **≠** | unable to upgrade to tcp, received 500 |
 
-## docker run flags, observed inside the container (2 of 26 the same as docker)
+## docker run flags, observed inside the container (3 of 26 the same as docker)
 
 | flag | docker | kubedock | verdict |
 |---|---|---|---|
-| `control` | 0 8 ok | 0 k ok | differs |
+| `control` | 0 ok | 0 ok | same |
 | `--privileged` | CapEff:	000001ffffffffff | CapEff:	00000000a80425fb | differs |
 | `--cap-add NET_ADMIN` | CapEff:	00000000a80435fb | CapEff:	00000000a80425fb | differs |
 | `--cap-drop ALL` | CapEff:	0000000000000000 | CapEff:	00000000a80425fb | differs |
@@ -132,7 +132,7 @@ kubedock `0.24.0` (745569b), reference dockerd 29.10.2 (called at /v1.44), docke
 | `--ulimit nofile` | 1024 | 1073741816 | differs |
 | `--init` | docker-init | cat | differs |
 | `--sysctl` | 1234 | 0 | differs |
-| `--pids-limit 50` | 50 | 2614 | differs |
+| `--pids-limit 50` | 50 | 2615 | differs |
 | `--memory 64m` | 67108864 | max | differs |
 | `--cpus 0.5` | 50000 100000 | max 100000 | differs |
 | `--user 1234` | 1234 | 1234 | same |
