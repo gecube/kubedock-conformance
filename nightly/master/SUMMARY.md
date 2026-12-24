@@ -1,6 +1,6 @@
 # kubedock master vs Docker Engine
 
-kubedock `master` (43dc423), reference dockerd 29.10.2 (called at /v1.44), docker cli 28.0.4, kind node v1.37.0. Raw results are in the workflow artifact.
+kubedock `master` (23cf89c), reference dockerd 29.10.2 (called at /v1.44), docker cli 28.0.4, kind node v1.37.0. Raw results are in the workflow artifact.
 
 ## Endpoints: every API 1.44 operation, with an id that does not exist and an empty body
 
@@ -145,5 +145,5 @@ kubedock `master` (43dc423), reference dockerd 29.10.2 (called at /v1.44), docke
 | `--device /dev/fuse` | /dev/fuse | docker: unknown server OS:   Run 'docker run --help' for mor | differs |
 | `--health-cmd false (State.Health)` | unhealthy | healthy | differs |
 | `--stop-signal (Config.StopSignal)` | [SIGUSR1] | [] | differs |
-| `stop -t 2 (seconds taken)` | 2 | 0 | differs |
+| `stop -t 2 (seconds taken)` | 3 | 0 | differs |
 

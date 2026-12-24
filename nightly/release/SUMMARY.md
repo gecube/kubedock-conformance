@@ -132,7 +132,7 @@ kubedock `0.24.0` (745569b), reference dockerd 29.10.2 (called at /v1.44), docke
 | `--ulimit nofile` | 1024 | 1073741816 | differs |
 | `--init` | docker-init | cat | differs |
 | `--sysctl` | 1234 | 0 | differs |
-| `--pids-limit 50` | 50 | 2615 | differs |
+| `--pids-limit 50` | 50 | 2614 | differs |
 | `--memory 64m` | 67108864 | max | differs |
 | `--cpus 0.5` | 50000 100000 | max 100000 | differs |
 | `--user 1234` | 1234 | 1234 | same |
