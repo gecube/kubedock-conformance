@@ -132,7 +132,7 @@ kubedock `master` (23cf89c), reference dockerd 29.10.2 (called at /v1.44), docke
 | `--ulimit nofile` | 1024 | 1073741816 | differs |
 | `--init` | docker-init | cat | differs |
 | `--sysctl` | 1234 | 0 | differs |
-| `--pids-limit 50` | 50 | 2614 | differs |
+| `--pids-limit 50` | 50 | 2615 | differs |
 | `--memory 64m` | 67108864 | max | differs |
 | `--cpus 0.5` | 50000 100000 | max 100000 | differs |
 | `--user 1234` | 1234 | 1234 | same |
@@ -145,5 +145,5 @@ kubedock `master` (23cf89c), reference dockerd 29.10.2 (called at /v1.44), docke
 | `--device /dev/fuse` | /dev/fuse | docker: unknown server OS:   Run 'docker run --help' for mor | differs |
 | `--health-cmd false (State.Health)` | unhealthy | healthy | differs |
 | `--stop-signal (Config.StopSignal)` | [SIGUSR1] | [] | differs |
-| `stop -t 2 (seconds taken)` | 3 | 0 | differs |
+| `stop -t 2 (seconds taken)` | 2 | 0 | differs |
 
