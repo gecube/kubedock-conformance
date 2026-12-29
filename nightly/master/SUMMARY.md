@@ -1,6 +1,6 @@
 # kubedock master vs Docker Engine
 
-kubedock `master` (23cf89c), reference dockerd 29.10.2 (called at /v1.44), docker cli 28.0.4, kind node v1.37.0. Raw results are in the workflow artifact.
+kubedock `master` (aa84be9), reference dockerd 29.10.2 (called at /v1.44), docker cli 28.0.4, kind node v1.37.0. Raw results are in the workflow artifact.
 
 ## Endpoints: every API 1.44 operation, with an id that does not exist and an empty body
 
@@ -106,7 +106,7 @@ kubedock `master` (23cf89c), reference dockerd 29.10.2 (called at /v1.44), docke
 | `docker commit kdc-t kdconf/commit:1` | 0 | 1 **≠** | Error response from daemon: 404 page not found |
 | `docker tag alpine:3.22 kdconf/tag:1` | 0 | 1 **≠** | request returned 501 Not Implemented for API route and version http://<kubedock>/v1.44/images/alpine:3.22/tag?repo=kdconf%2Ftag&tag=1, check |
 | `docker save alpine:3.22 > /dev/null` | 0 | 0 |  |
-| `printf 'FROM alpine:3.22\n' \| docker build -q -` | 0 | 1 **≠** | WARNING: No output specified with docker-container driver. Build result will only remain in the build cache. To push result image into regis |
+| `printf 'FROM alpine:3.22\n' \| docker build -q -` | 0 | 1 **≠** | 2026/12/29 11:13:16 http2: server connection error from localhost: connection error: PROTOCOL_ERROR |
 | `docker plugin ls` | 0 | 1 **≠** | Error response from daemon: 404 page not found |
 | `docker node ls` | 1 | 1 | Error response from daemon: 404 page not found |
 | `docker container prune -f` | 0 | 1 **≠** | request returned 501 Not Implemented for API route and version http://<kubedock>/v1.44/containers/prune, check if the server supports the re |
@@ -132,7 +132,7 @@ kubedock `master` (23cf89c), reference dockerd 29.10.2 (called at /v1.44), docke
 | `--ulimit nofile` | 1024 | 1073741816 | differs |
 | `--init` | docker-init | cat | differs |
 | `--sysctl` | 1234 | 0 | differs |
-| `--pids-limit 50` | 50 | 2615 | differs |
+| `--pids-limit 50` | 50 | 2614 | differs |
 | `--memory 64m` | 67108864 | max | differs |
 | `--cpus 0.5` | 50000 100000 | max 100000 | differs |
 | `--user 1234` | 1234 | 1234 | same |
